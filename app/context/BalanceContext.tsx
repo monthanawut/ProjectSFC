@@ -21,7 +21,7 @@ export function BalanceProvider({ children }: { children: React.ReactNode }) {
   const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false); // Start logged out by default
   
   const studentId = "2023-10045-SFC";
-  const studentName = "Worawut S.";
+  const studentName = "testSFC s.";
   const studentImage = "https://lh3.googleusercontent.com/aida-public/AB6AXuDxaYd7_11MNH99IQlXCGQVkWVG5IDhXRKrKo2JoCvGBOkyZ0MpNG5e8Nk7enPdkYxT-P7bHZLASkjEjcSq5O1NhOf0xCNa2ovgc7bbBOEMY9jJ0fW6bA10H01OvFhb0fnEMUeS_o6mnrtlrFD9E9sP3wM77zFC6ZD-8la8gVYUS5xc7-S0ySavO7fu0jzCNdBT9_8QF-N7PlieFkjL-7uPFOtoOCTEucD0u393trYN5PIs_tV0D_D8";
 
   // Load state from localStorage on mount (for persistent demo)

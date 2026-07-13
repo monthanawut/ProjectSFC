@@ -44,11 +44,11 @@ export default function DashboardPage() {
       {/* TopAppBar */}
       <header className="w-full top-0 sticky z-40 bg-white border-b border-[#d0c6ab] flex justify-between items-center px-4 py-2.5 shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-[#705d00]">
+          <div className="w-10 h-10 rounded-full overflow-hidden border border-[#d0c6ab] bg-[#002f56] p-0.5 flex items-center justify-center">
             <img 
-              className="w-full h-full object-cover" 
-              src={studentImage}
-              alt={studentName}
+              className="w-full h-full object-contain" 
+              src="/SFC.png"
+              alt="SFC Pay Logo"
             />
           </div>
           <div>
@@ -56,12 +56,14 @@ export default function DashboardPage() {
             <p className="font-work text-xs text-[#4d4732] -mt-0.5">{studentName}</p>
           </div>
         </div>
-        <button 
-          onClick={handleLogout}
-          className="text-[#4d4732] hover:text-[#ba1a1a] hover:bg-[#e8e8e8] transition-colors p-2 rounded-full flex items-center justify-center cursor-pointer"
-        >
-          <span className="material-symbols-outlined">logout</span>
-        </button>
+        <div className="flex items-center gap-3">
+          <button 
+            onClick={handleLogout}
+            className="text-[#4d4732] hover:text-[#ba1a1a] hover:bg-[#e8e8e8] transition-colors p-2 rounded-full flex items-center justify-center cursor-pointer"
+          >
+            <span className="material-symbols-outlined">logout</span>
+          </button>
+        </div>
       </header>
 
       {/* Main Content Area */}
@@ -222,7 +224,7 @@ export default function DashboardPage() {
           <span className="material-symbols-outlined text-2xl">qr_code</span>
         </a>
         {/* Settings/Profile */}
-        <a className="flex flex-col items-center justify-center text-[#4d4732] p-2 hover:bg-[#e2e2e2] rounded-xl transition-colors cursor-pointer">
+        <a onClick={() => router.push("/profile")} className="flex flex-col items-center justify-center text-[#4d4732] p-2 hover:bg-[#e2e2e2] rounded-xl transition-colors cursor-pointer">
           <span className="material-symbols-outlined text-2xl">person</span>
         </a>
       </nav>
@@ -265,8 +267,12 @@ export default function DashboardPage() {
                 </div>
                 
                 {/* Logo overlay in center */}
-                <div className="absolute w-8 h-8 bg-white border border-white flex items-center justify-center rounded-md shadow-md">
-                  <span className="material-symbols-outlined text-[#705d00] text-xl font-bold">payments</span>
+                <div className="absolute w-8 h-8 bg-[#002f56] border border-white flex items-center justify-center rounded-md shadow-md overflow-hidden p-0.5">
+                  <img 
+                    className="w-full h-full object-contain" 
+                    src="/SFC.png"
+                    alt="Logo"
+                  />
                 </div>
               </div>
             </div>
