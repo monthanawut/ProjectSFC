@@ -12,7 +12,7 @@ const quickAmounts = [
 ];
 
 export default function TopupPage() {
-  const { topUp, balance, studentId, studentImage, isLoggedIn } = useBalance();
+  const { topUp, balance, studentId, studentName, isLoggedIn } = useBalance();
   const router = useRouter();
   const [amount, setAmount] = useState("100");
   const [selectedQuick, setSelectedQuick] = useState(100);
@@ -49,10 +49,17 @@ export default function TopupPage() {
       {/* TopAppBar */}
       <header className="w-full top-0 sticky bg-white z-50 border-b border-[#d0c6ab] flex justify-between items-center px-4 py-2.5 shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full overflow-hidden border border-[#ffd700]">
-            <img className="w-full h-full object-cover" src={studentImage} alt="Student" />
+          <div className="w-10 h-10 rounded-full overflow-hidden border border-[#d0c6ab] bg-[#002f56] p-0.5 flex items-center justify-center">
+            <img 
+              className="w-full h-full object-contain" 
+              src="/SFC.png"
+              alt="SFC Pay Logo"
+            />
           </div>
-          <span className="font-hanken text-lg font-bold text-[#705d00]">SFC Pay</span>
+          <div>
+            <h1 className="font-hanken text-lg font-bold text-[#705d00] leading-tight">SFC Pay</h1>
+            <p className="font-work text-xs text-[#4d4732] -mt-0.5">{studentName}</p>
+          </div>
         </div>
         <button
           onClick={() => router.push("/")}
@@ -224,27 +231,33 @@ export default function TopupPage() {
         </div>
       </main>
 
-      {/* Bottom Nav Bar */}
-      <nav className="fixed bottom-0 w-full flex justify-around items-center px-4 pb-4 pt-2 bg-[#eeeeee] shadow-lg rounded-t-xl z-50 border-t border-[#d0c6ab]/20">
-        <a
-          onClick={() => router.push("/")}
-          className="flex flex-col items-center justify-center text-[#4d4732] p-2 hover:bg-[#e2e2e2] rounded-full transition-colors cursor-pointer"
-        >
-          <span className="material-symbols-outlined">home</span>
+      {/* BottomNavBar */}
+      <nav className="fixed bottom-0 w-full z-40 bg-[#eeeeee] shadow-lg rounded-t-xl px-4 pb-4 pt-2 flex justify-around items-center border-t border-[#d0c6ab]/20">
+        {/* Home */}
+        <a onClick={() => router.push("/")} className="flex flex-col items-center justify-center text-[#4d4732] p-2 hover:bg-[#e2e2e2] rounded-xl transition-colors cursor-pointer">
+          <span className="material-symbols-outlined text-2xl">home</span>
         </a>
-        <a className="flex flex-col items-center justify-center bg-[#ffd700] text-[#221b00] rounded-full p-2.5 scale-110 shadow-md cursor-pointer">
-          <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>
-            account_balance_wallet
-          </span>
+        {/* Balance (Active) */}
+        <a className="flex flex-col items-center justify-center bg-[#ffd700] text-[#221b00] rounded-full p-2.5 transition-transform duration-200 active:scale-110 cursor-pointer">
+          <span className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>account_balance_wallet</span>
         </a>
-        <a
-          onClick={() => router.push("/scan")}
-          className="flex flex-col items-center justify-center text-[#4d4732] p-2 hover:bg-[#e2e2e2] rounded-full transition-colors cursor-pointer"
-        >
-          <span className="material-symbols-outlined">qr_code_scanner</span>
+        {/* Central Scan Button */}
+        <div className="relative -top-6">
+          <button
+            onClick={() => router.push("/scan")}
+            className="w-16 h-16 bg-[#705d00] hover:bg-[#e9c400] text-white rounded-full shadow-xl flex items-center justify-center hover:scale-110 transition-transform active:scale-95 cursor-pointer border-4 border-white"
+          >
+            <span className="material-symbols-outlined text-3xl font-bold">qr_code_scanner</span>
+          </button>
+          <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 font-work text-[10px] font-bold text-[#4d4732]">Scan</span>
+        </div>
+        {/* QR Code */}
+        <a className="flex flex-col items-center justify-center text-[#4d4732] p-2 hover:bg-[#e2e2e2] rounded-xl transition-colors cursor-pointer">
+          <span className="material-symbols-outlined text-2xl">qr_code</span>
         </a>
-        <a className="flex flex-col items-center justify-center text-[#4d4732] p-2 hover:bg-[#e2e2e2] rounded-full transition-colors cursor-pointer">
-          <span className="material-symbols-outlined">qr_code</span>
+        {/* Profile */}
+        <a onClick={() => router.push("/profile")} className="flex flex-col items-center justify-center text-[#4d4732] p-2 hover:bg-[#e2e2e2] rounded-xl transition-colors cursor-pointer">
+          <span className="material-symbols-outlined text-2xl">person</span>
         </a>
       </nav>
 

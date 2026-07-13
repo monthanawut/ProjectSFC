@@ -37,13 +37,17 @@ export default function ProfilePage() {
       {/* TopAppBar */}
       <header className="w-full top-0 sticky z-40 bg-white border-b border-[#d0c6ab] flex justify-between items-center px-4 py-2.5 shadow-sm">
         <div className="flex items-center gap-3">
-          <button
-            onClick={() => router.push("/")}
-            className="text-[#4d4732] hover:bg-[#e8e8e8] p-2 rounded-full transition-colors cursor-pointer flex items-center justify-center"
-          >
-            <span className="material-symbols-outlined">arrow_back</span>
-          </button>
-          <h1 className="font-hanken text-lg font-bold text-[#705d00] leading-tight">My Profile</h1>
+          <div className="w-10 h-10 rounded-full overflow-hidden border border-[#d0c6ab] bg-[#002f56] p-0.5 flex items-center justify-center">
+            <img 
+              className="w-full h-full object-contain" 
+              src="/SFC.png"
+              alt="SFC Pay Logo"
+            />
+          </div>
+          <div>
+            <h1 className="font-hanken text-lg font-bold text-[#705d00] leading-tight">SFC Pay</h1>
+            <p className="font-work text-xs text-[#4d4732] -mt-0.5">{studentName}</p>
+          </div>
         </div>
         <button
           onClick={() => setShowLogoutConfirm(true)}
@@ -65,12 +69,8 @@ export default function ProfilePage() {
           <div className="relative z-10 flex flex-col items-center text-center space-y-4">
             {/* Avatar */}
             <div className="relative">
-              <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-[#ffd700] shadow-lg bg-white">
-                <img
-                  className="w-full h-full object-cover"
-                  src={studentImage}
-                  alt={studentName}
-                />
+              <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-[#ffd700] shadow-lg bg-[#d4e3ff] flex items-center justify-center">
+                <span className="material-symbols-outlined text-[#0060ac] text-5xl" style={{ fontVariationSettings: "'FILL' 1" }}>person</span>
               </div>
               {/* Online badge */}
               <div className="absolute bottom-1 right-1 w-5 h-5 bg-[#4caf50] border-2 border-white rounded-full"></div>
